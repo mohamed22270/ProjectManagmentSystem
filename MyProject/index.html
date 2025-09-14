@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Full Project Management System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="topbar">
+    <button id="mode" class="mode-btn">Mode</button>
+  </div>
+
+  <main class="wrap">
+    <!-- الصورة الدائرية أعلى الشمال -->
+    <img class="avatar" src="avatar.jpg" alt="Profile avatar">
+
+    <h1 class="title">CRUD</h1>
+    <h2 class="subtitle">PROJECT&nbsp;&nbsp;MANAGEMENT&nbsp;&nbsp;SYSTEM</h2>
+
+    <input type="text" id="title" placeholder="title" class="control">
+
+    <div class="row">
+      <input type="number" id="price" placeholder="price" class="control">
+      <input type="number" id="taxes" placeholder="taxes" class="control">
+      <input type="number" id="ads" placeholder="ads" class="control">
+      <input type="number" id="discount" placeholder="discount" class="control">
+    </div>
+
+    <div class="total-badge" id="total">Total:</div>
+
+    <input type="number" id="count" placeholder="count" class="control">
+    <input type="text" id="category" placeholder="category" class="control">
+
+    <button id="create" class="btn">Create</button>
+
+    <input type="text" id="search" placeholder="search" class="control">
+    <div class="row">
+      <button class="btn ghost" onclick="searchData('title')">Search By Title</button>
+      <button class="btn ghost" onclick="searchData('category')">Search By Category</button>
+    </div>
+
+    <table class="grid">
+      <thead>
+        <tr>
+          <th>ID</th><th>TITLE</th><th>PRICE</th><th>TAXES</th><th>ADS</th>
+          <th>DISCOUNT</th><th>TOTAL</th><th>CATEGORY</th><th>UPDATE</th><th>DELETE</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
