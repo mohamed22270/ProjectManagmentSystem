@@ -1,0 +1,135 @@
+:root{
+  /* Dark layout + brown instead of purple */
+  --bg:#111315;
+  --card:#1a1d20;
+  --field:#131517;
+  --field-border:#262a2f;
+  --text:#ffffff;
+  --muted:#b9bec6;
+
+  --brown:hwb(81 57% 31% / 0.788);     /* main brown */
+  --brown-2:#869268;   /* hover brown */
+
+  --radius:10px;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+}
+
+/* Top bar (brown) */
+.topbar{
+  position:sticky; top:0; z-index:5;
+  background:var(--brown);
+  height:44px; display:flex; align-items:center; justify-content:center;
+  box-shadow:0 2px 0 rgba(0,0,0,.35);
+}
+.mode-btn{
+  background:transparent; border:none; color:#fff; font-weight:700;
+  letter-spacing:.5px; cursor:pointer; padding:6px 12px; border-radius:8px;
+  transition:transform .15s ease, background .2s ease;
+}
+.mode-btn:hover{transform:translateY(-1px); background:rgba(255,255,255,.08)}
+
+.wrap{
+  max-width:980px; margin:28px auto; padding:20px;
+  background:var(--card); border-radius:16px; box-shadow:var(--shadow);
+  position:relative; overflow:hidden;
+}
+.wrap::after{
+  content:""; position:absolute; inset:-20%;
+  background:radial-gradient(1200px 400px at 0% 0%, rgba(122,86,61,.15), transparent 60%);
+  pointer-events:none; transition:transform .35s ease, opacity .35s ease;
+}
+.wrap:hover::after{transform:translateY(-6px); opacity:.9}
+
+/* pulse effect for Mode button toggle */
+.wrap.pulse{animation:pulseShadow .6s ease}
+@keyframes pulseShadow{
+  0%{box-shadow:var(--shadow)}
+  50%{box-shadow:0 0 0 8px rgba(122,86,61,.16), var(--shadow)}
+  100%{box-shadow:var(--shadow)}
+}
+
+/* Avatar (top-left circle) */
+.avatar{
+  position:absolute; top:12px; left:12px;
+  width:54px; height:54px; border-radius:50%;
+  object-fit:cover;
+  border:2px solid rgba(255,255,255,.08);     /* <- fixed invalid hex */
+  background:#333;
+  box-shadow:0 6px 16px rgba(0,0,0,.4);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.avatar:hover{transform:scale(1.06); box-shadow:0 10px 22px rgba(0,0,0,.5)}
+
+/* Titles */
+.title{
+  text-align:center; margin:14px 0 2px; font-weight:900; /* extra bold */
+  letter-spacing:2px; font-size:42px;
+}
+.subtitle{
+  text-align:center; margin:0 0 18px; font-weight:600; color:var(--muted);
+  letter-spacing:6px; font-size:16px;
+}
+
+/* Inputs */
+.control{
+  width:100%; background:var(--field); color:var(--text);
+  border:1px solid var(--field-border); border-radius:var(--radius);
+  padding:12px 14px; margin:8px 0; outline:none;
+  transition:box-shadow .2s ease, transform .12s ease, border-color .2s ease;
+}
+.control::placeholder{color:#8e998b}
+.control:hover{transform:translateY(-1px)}
+.control:focus{border-color:var(--brown); box-shadow:0 0 0 4px rgba(122,86,61,.18)}
+
+.row{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px}
+@media (max-width:800px){ .row{grid-template-columns:1fr 1fr} }
+@media (max-width:520px){ .row{grid-template-columns:1fr} }
+
+/* Buttons */
+.btn{
+  width:100%; background:var(--brown); border:none; color:#fff;
+  border-radius:26px; padding:12px 16px; margin:10px 0; font-weight:800;
+  letter-spacing:.3px; cursor:pointer;
+  transition:transform .12s ease, background .2s ease, box-shadow .2s ease;
+}
+.btn:hover{background:var(--brown-2); transform:translateY(-2px); box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{
+  width:48%; background:hwb(123 16% 69%); border:1px solid #3a2e26; color:#fff;
+}
+.btn.ghost:hover{background:#2a221d}
+
+/* Total (black instead of red) */
+.total-badge{
+  display:inline-block; background:#000; color:#fff;
+  padding:8px 12px; border-radius:8px; margin:6px 0 10px; font-weight:800;
+  border:1px solid #000; transition:transform .12s ease, box-shadow .2s ease;
+}
+.total-badge:hover{transform:translateY(-1px); box-shadow:0 6px 16px rgba(0,0,0,.5)}
+
+/* Table */
+.grid{
+  width:100%; border-collapse:collapse; margin-top:10px; overflow:hidden; border-radius:10px;
+}
+.grid thead th{
+  background:#141619; color:#e9edf3; padding:12px; font-size:13px; letter-spacing:.5px;
+  border-bottom:1px solid #23272c;
+}
+.grid td{
+  padding:12px; text-align:center; border-bottom:1px solid #23272c; color:#dbe1e9;
+}
+.grid tbody tr{transition:background .18s ease, transform .12s ease}
+.grid tbody tr:hover{background:#171a1e; transform:translateY(-1px)}
+.grid tbody button{
+  background:#201a16; color:#fff; border:1px solid #3a2e26; padding:6px 10px;
+  border-radius:8px; font-weight:700; cursor:pointer;
+  transition:transform .12s ease, background .2s ease;
+}
+.grid tbody button:hover{background:#2a221d; transform:translateY(-1px)}
